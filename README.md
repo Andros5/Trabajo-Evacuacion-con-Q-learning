@@ -1,71 +1,65 @@
-# Proyecto: Evacuación Escolar con Aprendizaje por Refuerzo
+# School Evacuation with Reinforcement Learning
 
-**Autor:** Andrés Rubio Ramos
-**Asignatura:** Síntesis, Verificación y Razonamiento de Agentes Inteligentes
-**Titulación:** Máster Universitario en Lógica, Computación e Inteligencia Artificial
+**Author:** Andrés Rubio Ramos  
+**Course:** Synthesis, Verification, and Reasoning of Intelligent Agents  
+**Degree:** Master’s Degree in Logic, Computation, and Artificial Intelligence
 
-## Descripción
+## Overview
 
-Este proyecto implementa una simulación en **NetLogo 7.0.0** que integra un "cerebro" en **Python** para entrenar a un agente inteligente mediante **Q-Learning**. El objetivo es que el agente aprenda a evacuar un entorno escolar dinámico evitando colisiones y obstáculos.
+This project combines a **NetLogo 7.0.0** simulation with a **Python** module that trains an agent using **Q-learning**. The agent learns to evacuate a dynamic school environment while avoiding collisions and obstacles.
 
-## Estructura de Archivos
+## Files
 
-* `evacuacion.nlogox`: Modelo principal de simulación (Interfaz y entorno).
-* `brain.py`: Módulo de Python que contiene la lógica de Aprendizaje por Refuerzo (Q-Table, funciones de actualización).
-* `modelo_entrenado.pkl`: Archivo de estado que contiene la Q-Table y la memoria del agente tras 130.000 iteraciones de entrenamiento.
+* `evacuacion.nlogox`: Main simulation model, including the interface and environment.
+* `brain.py`: Python module with the reinforcement learning logic, including the Q-table and update functions.
+* `modelo_entrenado.pkl`: Saved state containing the Q-table and the agent’s memory after 130,000 training iterations.
 
-## Requisitos Previos
+## Prerequisites
 
-1. **NetLogo 7.0.0** instalado.
-2. **Python 3** instalado y configurado en la extensión `py` de NetLogo.
-3. Librerías de Python necesarias:
+1. Install **NetLogo 7.0.0**.
+2. Install **Python 3** and configure it for NetLogo’s `py` extension.
+3. Install the required Python packages:
+
 ```bash
 pip install numpy matplotlib
-
 ```
 
+## Loading and running the trained model
 
+Follow these steps to run the simulation with the agent’s learned policy without retraining it.
 
-## Guía de Uso e Importación del Modelo
-
-Sigue estos pasos para cargar el conocimiento adquirido por el agente y probar la simulación sin necesidad de re-entrenar:
-
-### 1. Ubicación de Archivos
-
-Asegúrate de que los tres archivos principales estén en la **misma carpeta**:
+### 1. Put the files in the same folder
 
 * `evacuacion.nlogox`
 * `brain.py`
 * `modelo_entrenado.pkl`
 
-### 2. Carga en NetLogo
+### 2. Load the model in NetLogo
 
-1. Abre el archivo `evacuacion.nlogox`.
-2. Espera a que la extensión de Python se inicie (al presionar `Setup`).
-3. Utiliza el botón de `Importar Estado` seleccionando el archivo `modelo_entrenado.pkl`.
+1. Open `evacuacion.nlogox`.
+2. Click `Setup` and wait for the Python extension to initialize.
+3. Click `Importar Estado` (Import State) and select `modelo_entrenado.pkl`.
+4. After a successful import, the exploration parameter (`EPSILON`) automatically drops to its minimum value so the agent primarily exploits its learned policy.
 
+### 3. Run the simulation
 
-4. Si la carga es exitosa, la variable de exploración (`EPSILON`) se ajustará automáticamente a su valor mínimo (explotación), indicando que el agente usará su conocimiento previo.
-
-### 3. Ejecución
-
-* Pulsa **Go** / **Ejecutar**.
-* El agente navegará hacia la salida utilizando la política óptima aprendida, tratando de evitar en lo posible las zonas de conflicto identificadas durante el entrenamiento.
+* Click **Go** / **Ejecutar**.
+* The agent follows its learned policy toward the exit, trying to avoid conflict zones it encountered during training.
 
 ---
 
-## Bibliografía y Referencias
+## References
 
-### Temario de la Asignatura
+### Course topics
 
-Este trabajo se fundamenta en los siguientes bloques teóricos del curso:
+This project builds on the following course topics:
 
-* **1.1. Agentes Inteligentes:** Definición de la arquitectura del agente y su interacción con el entorno.
-* **1.2. Modelado MAS/ABM con NetLogo:** Implementación del entorno de simulación multi-agente.
-* **3.3. Procesos de Decisión de Markov (MDP):** Formalización del problema de evacuación (Estados, Acciones, Transiciones).
-* **3.5. Aprendizaje por Refuerzo:** Implementación del algoritmo Q-Learning para la resolución del MDP sin modelo previo.
+* **1.1. Intelligent Agents:** The agent architecture and its interaction with the environment.
+* **1.2. MAS/ABM Modeling with NetLogo:** Implementing the multi-agent simulation environment.
+* **3.3. Markov Decision Processes (MDPs):** Modeling the evacuation in terms of states, actions, and transitions.
+* **3.5. Reinforcement Learning:** Using Q-learning to solve the MDP without a model of the environment.
 
-### Bibliografía Externa
+### External reference
 
-* **Sutton, R. S., & Barto, A. G. (2018).** *Reinforcement Learning: An Introduction* (2.ª ed.). The MIT Press.
-* **Aplicación en el proyecto:** Esta obra ha sido la referencia principal para la formulación de la **Ecuación de Bellman**, el diseño de la estrategia de selección de acciones **Epsilon-Greedy** (balance entre exploración y explotación) y las técnicas de **Reward Shaping** para optimizar la convergencia del agente.
+* **Sutton, R. S., & Barto, A. G. (2018).** *Reinforcement Learning: An Introduction* (2nd ed.). The MIT Press.
+* **How it informed this project:** The book was the main reference for the Bellman equation, the epsilon-greedy strategy for balancing exploration and exploitation, and reward shaping techniques used to improve convergence.
